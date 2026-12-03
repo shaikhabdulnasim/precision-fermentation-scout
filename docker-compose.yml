@@ -1,0 +1,14 @@
+services:
+  scout:
+    build: .
+    container_name: fermentation-scout
+
+    ports:
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - ./app:/project/app
+      - ./data:/project/data
+
+    env_file:
+      - .env
