@@ -1,4 +1,3 @@
-from extractor import extract_evidence
 import time
 import json
 from pathlib import Path
@@ -6,7 +5,8 @@ from datetime import datetime, timezone
 
 import streamlit as st
 
-from pubmed import search_papers, fetch_papers
+from extractor import extract_evidence
+from pubmed import build_search_query, search_papers, fetch_papers
 
 
 st.set_page_config(
@@ -36,7 +36,17 @@ limit = st.slider(
     value=10
 )
 
+# A changed target makes the prior search and extraction stale.
+previous_result = st.session_state.get("result")
+if previous_result and previous_result.get("protein", "").strip().casefold() != protein.strip().casefold():
+    st.session_state.pop("result", None)
+    st.session_state.pop("extracted_evidence", None)
+
 if st.button("Search scientific literature"):
+
+    # Do not keep showing old evidence while a new search is attempted.
+    st.session_state.pop("result", None)
+    st.session_state.pop("extracted_evidence", None)
 
     if not protein.strip():
 
@@ -44,20 +54,7 @@ if st.button("Search scientific literature"):
 
     else:
 
-        query = (
-    f'("{protein.strip()}"[Title/Abstract]) AND '
-    '('
-    'recombinant[Title/Abstract] OR '
-    'heterologous[Title/Abstract] OR '
-    '"precision fermentation"[Title/Abstract]'
-    ') AND ('
-    'production[Title/Abstract] OR '
-    'expression[Title/Abstract] OR '
-    'secretion[Title/Abstract] OR '
-    'bioreactor[Title/Abstract] OR '
-    'titer[Title/Abstract]'
-    ')'
-)
+        query = build_search_query(protein)
 
         st.write("Search query:", query)
 
@@ -103,9 +100,9 @@ if st.button("Search scientific literature"):
 
                 st.session_state["result"] = output
 
-        except Exception as error:
-
-            st.error(f"Literature retrieval failed: {error}")
+        except Exception:
+            # Requests exceptions can include the full URL, including an API key.
+            st.error("Literature retrieval failed. Check your connection and PubMed configuration, then try again.")
 
 if "result" in st.session_state:
 
@@ -180,13 +177,13 @@ if "result" in st.session_state:
 
                 results.append(evidence)
 
-            except Exception as error:
+            except Exception:
 
                 results.append({
                     "pmid": paper["pmid"],
                     "title": paper["title"],
                     "status": "failed",
-                    "error": str(error)
+                    "error": "Extraction failed. Check the LLM configuration and try again."
                 })
 
             progress.progress(

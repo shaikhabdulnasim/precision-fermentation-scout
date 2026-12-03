@@ -1,6 +1,10 @@
-.env
-.env.*
+.env*
 !.env.example
+
+*.pem
+*.key
+credentials.json
+secrets.toml
 
 __pycache__/
 *.pyc
