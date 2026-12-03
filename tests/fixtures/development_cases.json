@@ -1,0 +1,30 @@
+[
+  {
+    "pmid": "38163711",
+    "title": "Food proteins from yeast-based precision fermentation: Simple purification of recombinant β-lactoglobulin using polyphosphate.",
+    "abstract": "Using β-lactoglobulin secreted from Pichia pastoris as an example. Protein content of the crude sample increased from 26 to 72 wt%.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38163711/",
+    "expected_classification": "relevant"
+  },
+  {
+    "pmid": "15063625",
+    "title": "Heterologous expression of bovine and porcine beta-lactoglobulins in Pichia pastoris: towards a comparative functional characterisation.",
+    "abstract": "Both lipocalins were expressed in Pichia pastoris. Both proteins were obtained in the culture medium at the concentration of 200 microg/ml.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15063625/",
+    "expected_classification": "relevant"
+  },
+  {
+    "pmid": "34093238",
+    "title": "β-Lactoglobulin and Glycodelin: Two Sides of the Same Coin?",
+    "abstract": "The glycodelin gene is expressed in many though not all primates, but the name was adopted for the β-lactoglobulin gene. This review gives a general overview of physiological functional significance.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34093238/",
+    "expected_classification": "irrelevant"
+  },
+  {
+    "pmid": "37761071",
+    "title": "Assessment of the Efficiency of Technological Processes to Modify Whey Protein Antigenicity.",
+    "abstract": "Thermal treatments, high hydrostatic pressure, and enzymatic hydrolysis were assessed to decrease whey protein antigenicity. Beta-lactoglobulin was detected by an ELISA method.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37761071/",
+    "expected_classification": "irrelevant"
+  }
+]

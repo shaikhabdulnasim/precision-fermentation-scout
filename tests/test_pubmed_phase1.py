@@ -35,7 +35,7 @@ class PubMedPhaseOneTests(unittest.TestCase):
 
     def test_query_prioritizes_title_and_keeps_relevant_synonyms(self):
         query = pubmed.build_search_query("  beta-lactoglobulin ")
-        self.assertIn('"beta-lactoglobulin"[Title]', query)
+        self.assertIn('"beta-lactoglobulin"[Title/Abstract]', query)
         self.assertIn('"precision fermentation"[Title/Abstract]', query)
         self.assertIn('yield[Title/Abstract]', query)
 

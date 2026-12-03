@@ -34,22 +34,23 @@
 
 import json
 
-from pubmed import fetch_papers
-from extractor import extract_evidence
+try:
+    from .pubmed import fetch_papers
+    from .extractor import extract_evidence
+except ImportError:
+    from pubmed import fetch_papers
+    from extractor import extract_evidence
 
-protein = "beta-lactoglobulin"
 
-papers = fetch_papers(["9514124"])
+if __name__ == "__main__":
+    protein = "beta-lactoglobulin"
+    papers = fetch_papers(["9514124"])
 
-for paper in papers:
-
-    print("\nTITLE:")
-    print(paper["title"])
-
-    print("\nABSTRACT:")
-    print(paper["abstract"])
-
-    result = extract_evidence(paper, protein)
-
-    print("\nEXTRACTED EVIDENCE:")
-    print(json.dumps(result, indent=4))
+    for paper in papers:
+        print("\nTITLE:")
+        print(paper["title"])
+        print("\nABSTRACT:")
+        print(paper["abstract"])
+        result = extract_evidence(paper, protein)
+        print("\nEXTRACTED EVIDENCE:")
+        print(json.dumps(result, indent=4))

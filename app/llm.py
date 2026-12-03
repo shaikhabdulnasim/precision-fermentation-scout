@@ -6,7 +6,10 @@ from openai import OpenAI
 def get_client():
     return OpenAI(
         api_key=os.environ["LLM_API_KEY"],
-        base_url=os.environ["LLM_BASE_URL"]
+        base_url=os.environ["LLM_BASE_URL"],
+        # Retries are handled explicitly by extractor.py so each attempt is logged.
+        max_retries=0,
+        timeout=60.0,
     )
 
 
